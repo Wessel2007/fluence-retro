@@ -1,0 +1,19 @@
+{
+  "fps": 30,
+  "duration": 360,
+  "title": { "start": 0, "end": 90 },
+  "drive": { "start": 90, "end": 260 },
+  "outro": { "start": 260, "end": 360 },
+  "dialog": {
+    "start": 110,
+    "charsPerFrame": 0.75,
+    "header": "VOCÊ SABIA?",
+    "text": "CVT FRIO NÃO GOSTA DE PÉ EMBAIXO. ESPERE AQUECER ANTES DE ACELERAR FORTE."
+  },
+  "sfx": [
+    { "frame": 6, "type": "jingle" },
+    { "frame": 90, "type": "whoosh" },
+    { "frame": 268, "type": "coin" },
+    { "frame": 290, "type": "powerup" }
+  ]
+}

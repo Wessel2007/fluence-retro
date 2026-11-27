@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "segments": [
+    {
+      "id": "hook", "dur": 180,
+      "ev": { "sub": 20, "avatar": 30, "five": 125 },
+      "sfx": [[2, "jingle"], [30, "pop"], [125, "impact"]]
+    },
+    {
+      "id": "e1", "dur": 330,
+      "ev": { "avatar": 10, "heat": 100, "fix": 225 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [100, "alarm"], [225, "ding"]]
+    },
+    {
+      "id": "e2", "dur": 300,
+      "ev": { "avatar": 10, "green": 55, "launch": 60, "stats": 150, "fix": 240 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [55, "beep"], [60, "launch"], [150, "pop"], [170, "pop"], [190, "pop"], [240, "ding"]]
+    },
+    {
+      "id": "e3", "dur": 270,
+      "ev": { "avatar": 10, "shift": 90, "fix": 175 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [90, "clunk"], [94, "buzz"], [175, "ding"]]
+    },
+    {
+      "id": "e4", "dur": 285,
+      "ev": { "avatar": 10, "load": 60, "heat": 140, "fix": 215 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [64, "thud"], [72, "thud"], [80, "thud"], [140, "alarm"], [215, "ding"]]
+    },
+    {
+      "id": "e5", "dur": 510,
+      "ev": { "avatar": 10, "vs": 100, "severe": 250, "manual": 390 },
+      "sfx": [[0, "whoosh"], [4, "alarm"], [10, "pop"], [100, "whoosh"], [112, "impact"], [250, "pop"], [280, "pop"], [310, "pop"], [390, "coin"]]
+    },
+    {
+      "id": "outro", "dur": 450,
+      "ev": { "avatar": 10, "years": 110, "yearsEnd": 190, "cta": 220, "comment": 300 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [110, "ticks:190:4"], [192, "impact"], [220, "pop"], [300, "powerup"], [330, "coin"]]
+    }
+  ]
+}
