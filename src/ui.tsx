@@ -55,6 +55,21 @@ const PAL: Record<string, string> = {
   R: "#e8262e", O: "#ff8a1c", Y: "#ffd83a", W: "#ffffff", K: "#111111", G: "#33d35a", B: "#2a4fd8", P: "#c81e2a", S: "#9aa3ad", D: "#3a2a1a",
 };
 const ICONS: Record<string, string[]> = {
+  bt: [
+    "..BBBBB..", ".BBBWBBB.", "BBBBWWBBB", "BWBBWBWBB", "BBWBWWBBB", "BBBWWBBBB",
+    "BBWBWWBBB", "BWBBWBWBB", "BBBBWWBBB", ".BBBWBBB.", "..BBBBB..",
+  ],
+  speaker: [
+    "....W.......", "...WW...W...", "WWWWW....W..", "WWWWW..W..W.", "WWWWW...W.W.",
+    "WWWWW...W.W.", "WWWWW..W..W.", "WWWWW....W..", "...WW...W...", "....W.......",
+  ],
+  sun: [
+    ".....Y.....", ".Y...Y...Y.", "..Y.....Y..", "....YYY....", "...YYYYY...", "YY.YYYYY.YY",
+    "...YYYYY...", "....YYY....", "..Y.....Y..", ".Y...Y...Y.", ".....Y.....",
+  ],
+  lock: [
+    "..KKKK..", ".K....K.", ".K....K.", "GGGGGGGG", "GGGGGGGG", "GGGKKGGG", "GGGKKGGG", "GGGGGGGG",
+  ],
   fire: [
     "....R.....", "....RR....", "...RRR..R.", "..RROR.RR.", "..ROOORRR.", ".RROOOORR.",
     ".ROOYYOOR.", "RROYYYYORR", "ROOYYYYOOR", "ROYYWWYYOR", ".ROYYYYOR.", "..RRRRRR..",

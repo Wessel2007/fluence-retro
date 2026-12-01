@@ -17,3 +17,16 @@ Regra: cada vídeo novo precisa de pelo menos 2 cenários inéditos e no máximo
 - Estrada ao pôr do sol (encerramento)
 - Paleta: céu azul de dia, roxo escuro, laranja no fim. Caixas azuis/verdes com borda branca.
 - Avatares: susto, apontando, braços cruzados, busto, joinha
+
+## 03 — CVT Monitor: o que o painel não te mostra (81 s) — `CvtMonitor`
+- Cidade com prédios low-poly, congestionamento ao meio-dia, céu amarelado e calor subindo (gancho) — novo (`CityStreet mood="noon"`, `TrafficCar`)
+- Câmbio CVT aberto: polias variáveis + correia, óleo mudando de ciano para vermelho (problema) — novo (`CvtCutaway`)
+- Console central do Fluence: rádio, tampinha abrindo, scanner ELM327 entrando na porta OBD (solução) — novo (`Console`)
+- Serra com montanhas e guard-rail ao entardecer, câmera de perseguição (demonstração) — novo (`Mountains`)
+- Estrada à noite com fachos de farol (extras) — novo (`Beams`)
+- Estacionamento de manhã com vagas pintadas, câmera orbitando do alto (compatibilidade) — novo (`ParkingLot`)
+- Cidade à noite com janelas acesas e carros na contramão (CTA) — `CityStreet mood="night"`
+- Prints reais do app (modo demonstração) num celular em pixel, com selo "PRINT DO APP / MODO DEMONSTRAÇÃO"
+- Paleta: amarelo-calor, azul-petróleo escuro, laranja de entardecer, azul-noite, azul-claro de manhã. Caixas vermelhas/âmbar/verdes para as faixas de temperatura
+- Avatares: susto, apontando, braços cruzados, joinha
+- Carro: Fluence revisado (faróis grandes, máscara preta com losango, DRL de LED, lanternas que entram na lateral, difusor e ponteira à esquerda)

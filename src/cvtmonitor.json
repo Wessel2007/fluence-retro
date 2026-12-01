@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "segments": [
+    {
+      "id": "hook", "dur": 180,
+      "ev": { "title": 4, "thermo": 34, "avatar": 44, "panel": 100 },
+      "sfx": [[2, "jingle"], [34, "alarm"], [44, "pop"], [100, "impact"]]
+    },
+    {
+      "id": "problema", "dur": 425,
+      "ev": { "avatar": 10, "heat": 90, "risks": 220, "dark": 285 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [90, "alarm"], [220, "thud"], [236, "thud"], [252, "thud"], [285, "buzz"]]
+    },
+    {
+      "id": "conexao", "dur": 350,
+      "ev": { "avatar": 10, "flap": 60, "plug": 85, "bt": 125, "port": 190 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [60, "clunk"], [112, "clunk"], [125, "ticks:150:6"], [152, "ding"], [190, "pop"]]
+    },
+    {
+      "id": "demo", "dur": 530,
+      "ev": { "phone": 10, "g1": 130, "g2": 172, "g3": 226, "voice": 300, "bubble": 396 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [130, "ding"], [172, "beep"], [226, "alarm"], [300, "pop"], [396, "beep"]]
+    },
+    {
+      "id": "extras", "dur": 380,
+      "ev": { "s1": 8, "s2": 80, "s3": 165, "ro": 250 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [80, "pop"], [165, "pop"], [250, "ding"]]
+    },
+    {
+      "id": "compat", "dur": 320,
+      "ev": { "avatar": 10, "c1": 22, "c2": 75, "c3": 125, "free": 200 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [22, "ding"], [75, "ding"], [125, "ding"], [200, "coin"]]
+    },
+    {
+      "id": "cta", "dur": 240,
+      "ev": { "avatar": 8, "pay": 12, "link": 70 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [12, "coin"], [70, "powerup"], [100, "pop"]]
+    }
+  ]
+}

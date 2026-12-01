@@ -33,7 +33,7 @@ const SEG: { glassSide?: boolean; glassTop?: boolean }[] = [
 ];
 
 const BODY = new THREE.Color("#f3f3ef");
-const GLASS = new THREE.Color("#18202c");
+const GLASS = new THREE.Color("#1c2838");
 const UNDER = new THREE.Color("#161616");
 
 // Half cross-section, bottom -> roof centre: [y, z]
@@ -113,11 +113,27 @@ const WHEEL_R = 0.32;
 export const Fluence: React.FC<{ wheelSpin: number; brake?: boolean }> = ({ wheelSpin, brake }) => {
   const g = useMemo(() => {
     // Swept headlight (right side), slightly proud of the surface
+    // Big swept facelift headlight (right side): starts beside the black mask and runs up and back into the fender
     const head = [
-      [2.322, 0.575, 0.32], [2.306, 0.675, 0.32], [2.212, 0.8, 0.78], [2.235, 0.745, 0.875], [2.29, 0.62, 0.76],
+      [2.326, 0.565, 0.29], [2.312, 0.672, 0.27], [2.2, 0.805, 0.6], [2.1, 0.84, 0.82], [2.16, 0.79, 0.895], [2.285, 0.6, 0.8],
     ];
+    // dark chrome projector area + LED eyebrow inside the lamp
     const headInner = [
-      [2.327, 0.6, 0.38], [2.312, 0.665, 0.38], [2.26, 0.735, 0.6], [2.284, 0.67, 0.64],
+      [2.33, 0.59, 0.34], [2.318, 0.655, 0.33], [2.25, 0.74, 0.55], [2.276, 0.67, 0.62],
+    ];
+    const brow = [
+      [2.318, 0.668, 0.3], [2.312, 0.684, 0.3], [2.17, 0.83, 0.78], [2.18, 0.81, 0.8],
+    ];
+    // glossy black mask that joins the headlights (carries the big Renault diamond)
+    const mask = [
+      [2.33, 0.555, -0.3], [2.33, 0.555, 0.3], [2.316, 0.675, 0.28], [2.316, 0.675, -0.28],
+    ];
+    // rear lamps: piece on the tail face + piece wrapping onto the rear fender
+    const tailFace = [
+      [-2.326, 0.8, 0.3], [-2.326, 0.95, 0.3], [-2.322, 0.975, 0.68], [-2.326, 0.82, 0.76],
+    ];
+    const tailWrap = [
+      [-2.326, 0.82, 0.76], [-2.31, 0.975, 0.7], [-2.2, 1.0, 0.868], [-1.96, 0.995, 0.9], [-2.0, 0.89, 0.902], [-2.22, 0.81, 0.872],
     ];
     const wheel = new THREE.CylinderGeometry(WHEEL_R, WHEEL_R, 0.22, 12);
     wheel.rotateX(Math.PI / 2);
@@ -131,6 +147,10 @@ export const Fluence: React.FC<{ wheelSpin: number; brake?: boolean }> = ({ whee
       headL: polyGeo(mirrorPts(head)),
       headInR: polyGeo(headInner),
       headInL: polyGeo(mirrorPts(headInner)),
+      browR: polyGeo(brow), browL: polyGeo(mirrorPts(brow)),
+      mask: polyGeo(mask),
+      tailFR: polyGeo(tailFace), tailFL: polyGeo(mirrorPts(tailFace)),
+      tailWR: polyGeo(tailWrap), tailWL: polyGeo(mirrorPts(tailWrap)),
       arch: new THREE.CircleGeometry(0.42, 8, 0, Math.PI),
       wheel, rim, cap,
     };
@@ -141,17 +161,19 @@ export const Fluence: React.FC<{ wheelSpin: number; brake?: boolean }> = ({ whee
       body: psx("#ffffff", { vertexColors: true, side: THREE.DoubleSide }),
       paint: psx("#f3f3ef"),
       black: psx("#141414", { side: THREE.DoubleSide }),
-      glass: psx("#18202c"),
+      glass: psx("#1c2838"),
       chrome: psx("#d6dbe1"),
-      lamp: basic("#e3ecf6"),
-      lampDark: psx("#2a2f38", { side: THREE.DoubleSide }),
+      lamp: basic("#dfe7f0", ), lampSide: new THREE.MeshBasicMaterial({ color: "#93a4b8", side: THREE.DoubleSide }),
+      lampDark: new THREE.MeshBasicMaterial({ color: "#2e3642", side: THREE.DoubleSide }),
       led: basic("#f4fbff"),
       plate: basic("#ecece6"),
-      tail: basic("#ff2a2a"),
-      tailDim: basic("#7a1414"),
+      tail: new THREE.MeshBasicMaterial({ color: "#ff2a2a", side: THREE.DoubleSide }),
+      tailDim: new THREE.MeshBasicMaterial({ color: "#8e1818", side: THREE.DoubleSide }),
+      gloss: new THREE.MeshBasicMaterial({ color: "#0b0b0e", side: THREE.DoubleSide }),
+      ledS: new THREE.MeshBasicMaterial({ color: "#f4fbff", side: THREE.DoubleSide }),
       tire: psx("#151515"),
-      rim: psx("#3a3e45"),
-      spoke: psx("#c4c9cf"),
+      rim: psx("#2c3036"),
+      spoke: psx("#aeb5bd"),
       arch: psx("#0c0c0c", { side: THREE.DoubleSide }),
     }),
     []
@@ -165,34 +187,38 @@ export const Fluence: React.FC<{ wheelSpin: number; brake?: boolean }> = ({ whee
       <mesh geometry={g.body} material={m.body} />
 
       {/* ---- front ---- */}
-      <mesh geometry={g.headR} material={m.lamp} />
-      <mesh geometry={g.headL} material={m.lamp} />
+      <mesh geometry={g.headR} material={m.lampSide} />
+      <mesh geometry={g.headL} material={m.lampSide} />
       <mesh geometry={g.headInR} material={m.lampDark} />
       <mesh geometry={g.headInL} material={m.lampDark} />
-      {/* upper grille band + Renault diamond */}
-      <mesh position={[2.312, 0.625, 0]} rotation={[0, 0, 0.35]} material={m.black}><boxGeometry args={[0.03, 0.07, 0.66]} /></mesh>
-      <mesh position={[2.33, 0.6, 0]} scale={[0.3, 1.25, 0.85]} material={m.chrome}><octahedronGeometry args={[0.1, 0]} /></mesh>
-      {/* plate, lower grille, side vents with LED strips */}
-      <mesh position={[2.322, 0.49, 0]} material={m.plate}><boxGeometry args={[0.02, 0.1, 0.38]} /></mesh>
-      <mesh position={[2.318, 0.37, 0]} material={m.black}><boxGeometry args={[0.03, 0.1, 0.84]} /></mesh>
+      <mesh geometry={g.browR} material={m.ledS} />
+      <mesh geometry={g.browL} material={m.ledS} />
+      {/* glossy black mask + big Renault diamond */}
+      <mesh geometry={g.mask} material={m.gloss} />
+      <mesh position={[2.345, 0.612, 0]} scale={[0.3, 1.0, 0.72]} material={m.chrome}><octahedronGeometry args={[0.13, 0]} /></mesh>
+      {/* plate, big black lower grille, side intakes with chrome frame and GT Line LED strips */}
+      <mesh position={[2.33, 0.49, 0]} material={m.plate}><boxGeometry args={[0.02, 0.1, 0.4]} /></mesh>
+      <mesh position={[2.322, 0.37, 0]} material={m.gloss}><boxGeometry args={[0.03, 0.11, 0.9]} /></mesh>
       {sides.map((s) => (
         <group key={`fv${s}`}>
-          <mesh position={[2.316, 0.43, s * 0.54]} material={m.black}><boxGeometry args={[0.03, 0.12, 0.26]} /></mesh>
-          <mesh position={[2.33, 0.455, s * 0.54]} material={m.led}><boxGeometry args={[0.02, 0.025, 0.22]} /></mesh>
+          <mesh position={[2.32, 0.43, s * 0.56]} material={m.chrome}><boxGeometry args={[0.03, 0.16, 0.3]} /></mesh>
+          <mesh position={[2.326, 0.42, s * 0.56]} material={m.gloss}><boxGeometry args={[0.03, 0.12, 0.25]} /></mesh>
+          <mesh position={[2.336, 0.47, s * 0.56]} material={m.led}><boxGeometry args={[0.02, 0.03, 0.26]} /></mesh>
         </group>
       ))}
 
       {/* ---- rear ---- */}
-      {sides.map((s) => (
-        <group key={`rl${s}`}>
-          <mesh position={[-2.318, 0.87, s * 0.5]} material={tail}><boxGeometry args={[0.03, 0.15, 0.4]} /></mesh>
-          <mesh position={[-2.2, 0.9, s * 0.835]} rotation={[0, s * 0.35, 0]} material={tail}><boxGeometry args={[0.26, 0.13, 0.03]} /></mesh>
-        </group>
-      ))}
-      <mesh position={[-2.322, 0.86, 0]} material={m.chrome}><boxGeometry args={[0.02, 0.035, 0.56]} /></mesh>
-      <mesh position={[-2.335, 0.79, 0]} scale={[0.3, 1.1, 0.75]} material={m.chrome}><octahedronGeometry args={[0.1, 0]} /></mesh>
-      <mesh position={[-2.322, 0.63, 0]} material={m.plate}><boxGeometry args={[0.02, 0.11, 0.38]} /></mesh>
-      <mesh position={[-2.31, 0.44, 0]} material={m.black}><boxGeometry args={[0.04, 0.08, 1.0]} /></mesh>
+      <mesh geometry={g.tailFR} material={tail} />
+      <mesh geometry={g.tailFL} material={tail} />
+      <mesh geometry={g.tailWR} material={tail} />
+      <mesh geometry={g.tailWL} material={tail} />
+      <mesh position={[-2.324, 0.86, 0]} material={m.chrome}><boxGeometry args={[0.02, 0.035, 0.62]} /></mesh>
+      <mesh position={[-2.338, 0.93, 0]} scale={[0.3, 1.0, 0.72]} material={m.chrome}><octahedronGeometry args={[0.09, 0]} /></mesh>
+      <mesh position={[-2.322, 0.66, 0]} material={m.plate}><boxGeometry args={[0.02, 0.11, 0.38]} /></mesh>
+      {/* GT Line rear diffuser + exhaust on the left */}
+      <mesh position={[-2.32, 0.43, 0]} material={m.gloss}><boxGeometry args={[0.05, 0.12, 1.1]} /></mesh>
+      <mesh position={[-2.335, 0.48, 0]} material={m.chrome}><boxGeometry args={[0.02, 0.02, 0.9]} /></mesh>
+      <mesh position={[-2.33, 0.39, -0.5]} rotation={[0, 0, Math.PI / 2]} material={m.chrome}><cylinderGeometry args={[0.05, 0.05, 0.08, 8]} /></mesh>
 
       {/* ---- roof: sunroof + shark fin ---- */}
       <mesh position={[0.02, 1.472, 0]} material={m.glass}><boxGeometry args={[0.6, 0.012, 0.78]} /></mesh>

@@ -5,7 +5,7 @@ import { Fluence } from "./Fluence";
 import { CameraRig } from "./Scene3D";
 
 // Frame N = viewing angle N (front 3/4, side, rear 3/4, front, top-ish)
-const VIEWS: [number, number, number][] = [[-6, 2.2, -6], [-8.5, 1.6, 0], [6, 2.4, 6.5], [0, 1.4, -8.5], [-4, 7, -4]];
+const VIEWS: [number, number, number][] = [[-4.2, 1.5, -4.6], [-7, 1.2, 0], [4.4, 1.7, 4.6], [0, 1.1, -6.5], [-4, 7, -4]];
 
 export const FluenceTest: React.FC<{ pixel?: boolean }> = ({ pixel }) => {
   const f = useCurrentFrame();
