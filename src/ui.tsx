@@ -93,6 +93,18 @@ const ICONS: Record<string, string[]> = {
   chat: [
     ".WWWWWWWWWW.", "WWWWWWWWWWWW", "WWKWWKWWKWWW", "WWWWWWWWWWWW", ".WWWWWWWWWW.", "..WW........", ".WW.........",
   ],
+  key: [
+    "..YYY.........", ".YKKKY........", "YK...KYYYYYYYY", "YK...KYYYYYYYY", ".YKKKY...YY.YY", "..YYY....YY.YY",
+  ],
+  wifi: [
+    "..WWWWWWW..", ".W.......W.", "W..WWWWW..W", "..W.....W..", "....WWW....", "...........", ".....W.....",
+  ],
+  battery: [
+    "..KKKK..", ".KKKKKK.", ".KWWWWK.", ".KGGGGK.", ".KGGGGK.", ".KGGGGK.", ".KGGGGK.", ".KGGGGK.", ".KKKKKK.",
+  ],
+  phone: [
+    "KKKKKKK", "KBBBBBK", "KBYYYBK", "KBBBBBK", "KBWWWBK", "KBWWWBK", "KBBBBBK", "KBBBBBK", "KKKWKKK", "KKKKKKK",
+  ],
   gear: [
     "...SS.SS...", "...SSSSS...", ".SSSSSSSSS.", ".SSSKKKSSS.", "SSSK...KSSS", "SSSK...KSSS",
     "SSSK...KSSS", ".SSSKKKSSS.", ".SSSSSSSSS.", "...SSSSS...", "...SS.SS...",
@@ -151,18 +163,27 @@ export const Avatar: React.FC<{ pose: Pose; f: number; at: number; side?: "left"
   );
 };
 
+/* ---------- Safe area for TikTok / Reels (1080x1920) ----------
+ * Top ~280 px: TikTok "Seguindo | Para você" tabs and the Reels header.
+ * Right ~140 px from y≈820: like/comment/share rail. Bottom ~470 px: caption, username, music.
+ * Keep text inside SAFE (avatars and 3D can bleed outside).
+ */
+export const SAFE = { top: 300, bottom: 1450, left: 50, right: 940 } as const;
+
 /* ---------- Header: "ERRO N" badge + title ---------- */
-export const Header: React.FC<{ n?: number; badge?: string; title: string; f: number; color?: string }> = ({ n, badge, title, f, color = "#fff" }) => {
+export const Header: React.FC<{ n?: number; badge?: string; title: string; f: number; color?: string; top?: number; size?: number; badgeBg?: string }> = ({
+  n, badge, title, f, color = "#fff", top = SAFE.top, size = 46, badgeBg = "#e8262e",
+}) => {
   const s = pop(f, 4, 10);
   const t = pop(f, 12, 10);
   return (
-    <div style={{ position: "absolute", top: 170, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <div style={{ transform: `scale(${s})`, background: "#e8262e", padding: "18px 30px", boxShadow: "0 0 0 8px #000, 10px 10px 0 8px #000" }}>
-        <div style={{ fontFamily: FONT, fontSize: 54, color: "#fff" }}>
+    <div style={{ position: "absolute", top, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ transform: `scale(${s})`, background: badgeBg, padding: "18px 30px", boxShadow: "0 0 0 8px #000, 10px 10px 0 8px #000" }}>
+        <div style={{ fontFamily: FONT, fontSize: 50, color: "#fff" }}>
           <Txt s={badge ?? `ERRO ${n}`} />
         </div>
       </div>
-      <PText s={title} size={50} color={color} style={{ marginTop: 44, padding: "0 60px", transform: `scale(${t})` }} />
+      {title ? <PText s={title} size={size} color={color} style={{ marginTop: 40, padding: "0 60px", transform: `scale(${t})` }} /> : null}
     </div>
   );
 };

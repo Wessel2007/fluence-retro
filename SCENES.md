@@ -30,3 +30,18 @@ Regra: cada vídeo novo precisa de pelo menos 2 cenários inéditos e no máximo
 - Paleta: amarelo-calor, azul-petróleo escuro, laranja de entardecer, azul-noite, azul-claro de manhã. Caixas vermelhas/âmbar/verdes para as faixas de temperatura
 - Avatares: susto, apontando, braços cruzados, joinha
 - Carro: Fluence revisado (faróis grandes, máscara preta com losango, DRL de LED, lanternas que entram na lateral, difusor e ponteira à esquerda)
+
+## 04 — Como instalar e usar o CVT Monitor (117 s) — `CvtTutorial`
+- Garagem de casa de manhã, portão subindo, carro de frente (gancho) — novo (`HomeGarage mood="morning"`)
+- Bancada com pegboard de dia, celular e scanner ELM327 3D girando (o que precisa) — novo (`Workbench mood="day"`, `Phone3D`, `Scanner3D`)
+- Posto de gasolina à noite, câmera orbitando (passo 1) — novo (`GasStation mood="night"`)
+- Posto de gasolina ao amanhecer, carro saindo, câmera lateral (passo 2) — `GasStation mood="dawn"`
+- Console do Fluence de dia, luz quente, câmera mais aberta (passo 3) — repete `Console` do vídeo 03 com variação (1 de 9 cenas)
+- Cockpit à noite: painel acendendo, volante, estrada pelo para-brisa (passo 4) — novo (`Cockpit`)
+- Estrada com chuva no fim de tarde (passo 5) — `Road`/`Trees` + chuva em pixel (novo)
+- Bancada à noite com luminária (dica de bateria) — `Workbench mood="lamp"`
+- Garagem à noite, portão aberto (CTA) — `HomeGarage mood="night"`
+- UI nova: celular ilustrado em pixel com mão tocando nos botões (`src/phone.tsx`) + checklist que vai ticando; print real do Painel só no passo 5
+- Paleta: azul-céu de manhã, bege de oficina, azul-noite com neon, rosa-alaranjado de amanhecer, cinza-azulado de chuva, marrom de luminária
+- Avatares: busto, apontando, braços cruzados, susto, joinha
+- Área segura nova: textos entre y=300 e y=1450, longe do trilho direito (x>940). `Header` agora fica em y=300 (era 170 e cortava no TikTok/Reels); constante `SAFE` em `src/ui.tsx`

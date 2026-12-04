@@ -1,0 +1,50 @@
+{
+  "fps": 30,
+  "segments": [
+    {
+      "id": "hook", "dur": 177,
+      "ev": { "door": 0, "title": 6, "avatar": 30, "tiles": 50 },
+      "sfx": [[2, "jingle"], [10, "impact"], [30, "pop"], [50, "coin"], [60, "coin"], [70, "coin"], [80, "coin"], [90, "powerup"]]
+    },
+    {
+      "id": "need", "dur": 330,
+      "ev": { "avatar": 10, "android": 98, "iphone": 151, "scanner": 215, "wifi": 280 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [98, "ding"], [151, "buzz"], [215, "ding"], [280, "buzz"]]
+    },
+    {
+      "id": "p1", "dur": 605,
+      "ev": { "avatar": 8, "phone": 10, "bio": 140, "dl": 194, "file": 215, "fileTap": 240, "src": 300, "cfg": 365, "allow": 378, "allowOn": 392, "inst": 425, "instTap": 451, "pp": 478, "ppMore": 536, "pp2": 546, "ppTap": 568, "c4": 540 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [140, "pop"], [194, "ding"], [215, "pop"], [240, "beep"], [300, "buzz"], [365, "beep"], [392, "ding"], [451, "ding"], [478, "buzz"], [536, "beep"], [540, "ding"], [568, "powerup"]]
+    },
+    {
+      "id": "p2", "dur": 465,
+      "ev": { "phone": 8, "avatar": 10, "net": 87, "key": 130, "keyTap": 135, "field": 150, "paste": 183, "ativar": 269, "ok": 282, "nao": 292, "free": 365 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [87, "ding"], [130, "ding"], [135, "beep"], [183, "ding"], [190, "pop"], [269, "ding"], [273, "beep"], [282, "powerup"], [292, "pop"], [365, "coin"]]
+    },
+    {
+      "id": "p3", "dur": 490,
+      "ev": { "avatar": 10, "fl": 108, "flap": 183, "lancer": 205, "plug": 290, "ign": 354, "start": 418, "freio": 445 },
+      "sfx": [[0, "whoosh"], [10, "pop"], [108, "pop"], [183, "clunk"], [205, "pop"], [290, "ding"], [317, "clunk"], [354, "pop"], [418, "beep"], [424, "powerup"], [445, "buzz"]]
+    },
+    {
+      "id": "p4", "dur": 510,
+      "ev": { "phone": 8, "avatar": 10, "bt": 55, "buscar": 98, "perm": 110, "permTap": 135, "list": 148, "obd": 183, "pin": 200, "pinType": 226, "senha": 246, "pinOk": 262, "conn": 275, "ready": 360, "resp": 440, "abrir": 483 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [55, "ding"], [98, "beep"], [102, "ding"], [135, "beep"], [183, "beep"], [187, "ding"], [226, "ticks:242:4"], [246, "ding"], [262, "beep"], [275, "ticks:350:8"], [360, "powerup"], [440, "ding"], [483, "beep"]]
+    },
+    {
+      "id": "p5", "dur": 500,
+      "ev": { "phone": 8, "avatar": 10, "g1": 87, "g2": 194, "g3": 247, "voice": 280, "sup": 408, "mexe": 440 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [87, "ding"], [194, "beep"], [247, "alarm"], [280, "pop"], [408, "ding"], [440, "buzz"]]
+    },
+    {
+      "id": "dica", "dur": 250,
+      "ev": { "phone": 6, "avatar": 10, "s1": 55, "apps": 65, "s2": 75, "app": 82, "s3": 90, "bat": 98, "s4": 108, "sem": 119, "senao": 145 },
+      "sfx": [[0, "whoosh"], [6, "pop"], [55, "pop"], [65, "beep"], [82, "beep"], [98, "beep"], [119, "ding"], [145, "buzz"]]
+    },
+    {
+      "id": "cta", "dur": 195,
+      "ev": { "avatar": 8, "q": 12, "box": 60 },
+      "sfx": [[0, "whoosh"], [8, "pop"], [12, "pop"], [60, "powerup"], [90, "pop"]]
+    }
+  ]
+}
