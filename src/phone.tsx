@@ -119,7 +119,7 @@ export const Dialog: React.FC<{ f: number; at: number; children: React.ReactNode
   return (
     <>
       <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.6)" }} />
-      <div style={{ position: "absolute", left: 14, right: 14, top, background: "#f2f2f2", border: "4px solid #000", padding: "16px 0 8px", transform: `scale(${pop(f, at, 8)})` }}>
+      <div style={{ position: "absolute", left: 14, right: 14, top, background: "#f2f2f2", border: "4px solid #000", padding: "16px 0 8px", transform: `scale(${pop(f, at - 3, 8)})` }}>
         {children}
       </div>
     </>

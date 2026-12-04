@@ -12,7 +12,9 @@ python3 scripts/make_audio_video.py . src/erros.json erros
 # prévia no navegador
 npx remotion studio src/index.ts
 # render final (vertical 1080x1920)
-npx remotion render src/index.ts CincoErros out/cinco_erros.mp4
+npx remotion render src/index.ts CincoErros out/cinco_erros.mp4 --gl=swangle --concurrency=1
+# conferir se não há quadros piscando (overlay sumindo por 1 quadro). Com --concurrency=2 isso acontece.
+python3 scripts/check_flicker.py out/cinco_erros.mp4
 ```
 
 ## Estrutura

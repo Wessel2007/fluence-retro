@@ -51,10 +51,11 @@ export const HomeGarage: React.FC<{ mood: GarageMood; door: number }> = ({ mood,
   return (
     <>
       {/* driveway + lawn */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 8]} material={m.drive}><planeGeometry args={[7, 12]} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, 6]} material={m.grass}><planeGeometry args={[60, 40]} /></mesh>
+      {/* surfaces don't overlap and sit at clearly different heights (no z-fighting) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, 9.5]} material={m.drive}><planeGeometry args={[7, 12]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.2, 6]} material={m.grass}><planeGeometry args={[60, 40]} /></mesh>
       {/* interior */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]} material={m.floor}><planeGeometry args={[6.4, 7]} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, 0]} material={m.floor}><planeGeometry args={[6.4, 7]} /></mesh>
       <mesh position={[0, 1.6, -3.5]} material={m.inner}><boxGeometry args={[6.4, 3.2, 0.1]} /></mesh>
       {[-3.2, 3.2].map((x) => (
         <mesh key={x} position={[x, 1.6, 0]} material={m.inner}><boxGeometry args={[0.1, 3.2, 7]} /></mesh>
